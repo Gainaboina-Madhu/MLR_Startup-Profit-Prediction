@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Startup Profit Prediction</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: bgChange 18s infinite;
+        }
+
+        /* Startup background images slideshow */
+        @keyframes bgChange {
+            0% {
+                background-image: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+            }
+            33% {
+                background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+            }
+            66% {
+                background-image: url("https://images.unsplash.com/photo-1556761175-4b46a572b786");
+            }
+            100% {
+                background-image: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+            }
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 30px;
+            width: 380px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #555;
+            margin-top: 3px;
+        }
+
+        .credit {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Startup Profit Prediction</h2>
+
+    <label>R&amp;D Spend</label>
+    <input type="number" id="rd" required>
+
+    <label>Administration</label>
+    <input type="number" id="admin" required>
+
+    <label>Marketing Spend</label>
+    <input type="number" id="marketing" required>
+
+    <label>State (Encoded)</label>
+    <input type="number" id="state" min="0" max="2" required>
+    <div class="hint">0 = New York, 1 = California, 2 = Florida</div>
+
+    <button onclick="predict()">Predict Profit</button>
+
+    <div class="result" id="output"></div>
+
+    <div class="credit">
+        © Designed by <strong>GAINABOINA MADHU</strong>
+    </div>
+</div>
+
+<script>
+    function predict() {
+        let rd = parseFloat(document.getElementById("rd").value);
+        let admin = parseFloat(document.getElementById("admin").value);
+        let marketing = parseFloat(document.getElementById("marketing").value);
+        let state = parseInt(document.getElementById("state").value);
+
+        let profit = (0.8 * rd) + (0.2 * marketing) - (0.1 * admin) + (state * 1000);
+
+        document.getElementById("output").innerHTML =
+            "Predicted Profit: ₹ " + profit.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
